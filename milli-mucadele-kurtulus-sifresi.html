@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kurtuluş Şifresi — Millî Mücadele Kaçış Odası | 4. Sınıf Sosyal Bilgiler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c1121f;--red-d:#8d0b14;--cream:#fff8ec;--gold:#f2b632;--navy:#1d2b4f;--ink:#24211d;--green:#15a34a;--wrong:#dc2626;--wood:#8b5a2b;--wood-d:#5e3a17}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:"Baloo 2","Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--cream);
+  background-image:radial-gradient(circle at 10% 10%,rgba(193,18,31,.07) 0 120px,transparent 121px),radial-gradient(circle at 92% 85%,rgba(242,182,50,.15) 0 160px,transparent 161px);overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:none}
+.screen{display:none;min-height:100vh;padding:18px 22px 28px}
+.screen.active{display:block}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.flag{width:58px;height:40px;background:var(--red);border-radius:6px;position:relative;box-shadow:0 3px 0 var(--red-d);flex:none}
+.flag:before{content:"";position:absolute;left:12px;top:8px;width:24px;height:24px;border-radius:50%;background:#fff}
+.flag:after{content:"";position:absolute;left:18px;top:11px;width:19px;height:19px;border-radius:50%;background:var(--red)}
+.flag i{position:absolute;left:36px;top:15px;width:10px;height:10px;background:#fff;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.brand h1{font-size:1.6rem;line-height:1;color:var(--red-d)}
+.brand small{display:block;font-size:.95rem;color:#6b5f52;font-weight:500}
+.tbtn{background:#fff;border:2px solid #e8dccb;border-radius:12px;padding:8px 14px;font-size:1rem;font-weight:700;color:var(--navy)}
+.tbtn:hover{background:#fff3e0}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#fff;border:3px solid #eadcc6;border-radius:14px;padding:4px 14px;font-weight:800;font-size:1.2rem}
+.stat span{color:var(--red)}
+.panel{background:#fff;border-radius:24px;border:3px solid #f0e2cd;padding:20px 22px;box-shadow:0 6px 0 #ead6b8;max-width:1180px;margin:0 auto}
+.bigbtn{background:var(--red);color:#fff;font-size:1.35rem;font-weight:800;padding:10px 26px;border-radius:16px;box-shadow:0 6px 0 var(--red-d)}
+.bigbtn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--red-d)}
+.bigbtn.navy{background:var(--navy);box-shadow:0 6px 0 #0f1830}
+.bigbtn.gold{background:var(--gold);color:#3b2a00;box-shadow:0 6px 0 #b9851a}
+.bigbtn:disabled{opacity:.4;cursor:default}
+.center{text-align:center}.mt{margin-top:16px}
+.hint{font-size:1.05rem;color:#7a6b5b}
+/* ----- giriş ----- */
+.story{max-width:900px;margin:30px auto 0;text-align:center}
+.story h2{font-size:clamp(2.4rem,5.5vw,4rem);color:var(--red);line-height:1;text-shadow:0 3px 0 #f4d9b5}
+.story .scroll{margin:22px auto;background:#fdf1d6;border:4px solid #d9b26b;border-radius:18px;padding:22px 26px;font-size:clamp(1.2rem,2.2vw,1.5rem);font-weight:600;line-height:1.45;color:#4a3716;box-shadow:0 8px 0 #c99a4a;position:relative}
+.story .scroll b{color:var(--red-d)}
+/* ----- sandık ----- */
+.chestbar{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;max-width:1180px;margin:0 auto 16px}
+.chest{width:150px;height:118px;position:relative}
+.chest .base{position:absolute;bottom:0;left:0;right:0;height:72px;background:linear-gradient(180deg,var(--wood),var(--wood-d));border-radius:0 0 14px 14px;border:4px solid #3d250d}
+.chest .lid{position:absolute;top:8px;left:0;right:0;height:50px;background:linear-gradient(180deg,#a26a34,var(--wood));border-radius:60px 60px 6px 6px;border:4px solid #3d250d;transform-origin:50% 100%;transition:transform 1s cubic-bezier(.5,1.6,.5,1)}
+.chest .band{position:absolute;left:62px;width:18px;top:8px;bottom:0;background:var(--gold);border-left:3px solid #9b6e12;border-right:3px solid #9b6e12;z-index:2}
+.chest .lock{position:absolute;left:54px;top:44px;width:34px;height:32px;background:#d4a017;border:3px solid #6b4b00;border-radius:8px;z-index:3;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.chest.open .lid{transform:translate(-34px,-30px) rotate(-32deg)}
+.chest.open .lock{opacity:0}
+.locks{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.lockbtn{background:#fff;border:4px solid #e6d4b6;border-radius:18px;padding:10px 8px;text-align:center;box-shadow:0 5px 0 #dcc6a2;transition:.15s;color:var(--ink)}
+.lockbtn:hover{transform:translateY(-3px);border-color:var(--gold)}
+.lockbtn .ic{font-size:2.2rem;line-height:1}
+.lockbtn .nm{font-weight:800;font-size:1.1rem;color:var(--navy)}
+.lockbtn .lt{font-weight:800;font-size:1.3rem;letter-spacing:4px;color:#b9a88f}
+.lockbtn.open{background:#dcfce7;border-color:var(--green);box-shadow:0 5px 0 #0f7a36}
+.lockbtn.open .lt{color:var(--green)}
+.lockbtn.cur{border-color:var(--red);box-shadow:0 5px 0 var(--red-d)}
+/* ----- bulmaca alanı ----- */
+.ptitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.ptitle h3{font-size:1.8rem;color:var(--navy)}
+.riddle{background:#fff7e6;border-left:8px solid var(--gold);border-radius:12px;padding:12px 18px;font-size:clamp(1.2rem,2.2vw,1.55rem);font-weight:700;margin:8px 0 16px}
+.fb{margin-top:16px;border-radius:16px;padding:10px 16px;font-size:1.25rem;font-weight:700;text-align:center;display:none}
+.fb.ok{display:block;background:#dcfce7;color:#14532d}
+.fb.no{display:block;background:#fee2e2;color:#7f1d1d}
+.fb.info{display:block;background:#fff4d6;color:#5a4300}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+/* sayı kilidi */
+.wheels{display:flex;gap:14px;justify-content:center;margin:10px 0}
+.wheel{display:flex;flex-direction:column;align-items:center;gap:6px}
+.wheel button{width:84px;height:52px;border-radius:14px;background:var(--navy);color:#fff;font-size:1.6rem;font-weight:800;box-shadow:0 4px 0 #0f1830}
+.wheel .dg{width:84px;height:100px;border-radius:16px;background:linear-gradient(180deg,#2a2a2a,#555 50%,#2a2a2a);color:#fff;font-size:3.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:4px solid var(--gold);box-shadow:inset 0 0 18px rgba(0,0,0,.6)}
+.wsep{font-size:3rem;font-weight:800;color:#b9a88f;align-self:center}
+/* mini eşleştirme */
+.mm{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mm .col{display:flex;flex-direction:column;gap:10px}
+.mc{background:#f8f2e8;border:3px solid #eadcc6;border-radius:16px;padding:12px 14px;font-size:clamp(1.1rem,2vw,1.4rem);font-weight:700;text-align:left;color:var(--ink);min-height:62px;display:flex;align-items:center;gap:10px}
+.mc.pick{border-color:var(--gold);background:#fff4d6}
+.mc.ok{background:#dcfce7;border-color:var(--green);color:#14532d}
+.mc .e{font-size:1.7rem}
+/* harf karmaşası */
+.ana{margin:10px 0 18px}
+.slots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 14px}
+.slot{width:62px;height:70px;border-radius:12px;border:3px dashed #d6c4a8;background:#fffdf8;display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:800;color:var(--navy)}
+.slot.f{border-style:solid;border-color:var(--navy);background:#eef2ff}
+.slot.ok{border-color:var(--green);background:#dcfce7;color:#14532d}
+.tiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tile{width:62px;height:66px;border-radius:12px;background:var(--gold);color:#3b2a00;font-size:2.1rem;font-weight:800;box-shadow:0 5px 0 #b9851a;transition:.12s}
+.tile:hover{transform:translateY(-3px)}
+.tile.used{visibility:hidden}
+.dots{display:flex;gap:8px;justify-content:center;margin-bottom:6px}
+.dots i{width:16px;height:16px;border-radius:50%;background:#eadcc6}
+.dots i.on{background:var(--green)}
+/* yol kilidi */
+.route{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;margin:8px 0 16px;min-height:60px}
+.rstep{background:#dcfce7;border:3px solid var(--green);border-radius:14px;padding:6px 14px;font-weight:800;font-size:1.3rem;color:#14532d}
+.rarrow{font-size:1.6rem;color:#9a8b78}
+.cities{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.city{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:12px 22px;font-size:1.45rem;font-weight:800;color:var(--navy);box-shadow:0 5px 0 #c7cde0}
+.city:hover{background:#eef2ff}
+.city.used{visibility:hidden}
+/* doğru yanlış */
+.tf{display:flex;flex-direction:column;gap:10px}
+.tfrow{display:flex;gap:14px;align-items:center;justify-content:space-between;background:#f8f2e8;border:3px solid #eadcc6;border-radius:16px;padding:10px 14px}
+.tfrow p{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:700}
+.sw{display:flex;gap:6px;flex:none}
+.sw button{width:84px;height:50px;border-radius:12px;font-size:1.2rem;font-weight:800;background:#fff;border:3px solid #d6c4a8;color:#8a7a68}
+.sw button.onD{background:var(--green);border-color:var(--green);color:#fff}
+.sw button.onY{background:var(--wrong);border-color:var(--wrong);color:#fff}
+/* final */
+.bag{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 14px}
+/* bitiş */
+.doc{max-width:760px;margin:20px auto;background:#fdf1d6;border:4px solid #d9b26b;border-radius:18px;padding:26px;text-align:center;box-shadow:0 8px 0 #c99a4a}
+.doc h2{font-size:clamp(2rem,4.5vw,3rem);color:var(--red)}
+.doc .big{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;letter-spacing:6px;color:var(--navy)}
+.stars{font-size:4rem;letter-spacing:8px}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+footer{text-align:center;color:#9a8b78;font-size:.95rem;margin-top:22px}
+@media (max-width:900px){.locks{grid-template-columns:repeat(3,1fr)}.chestbar{grid-template-columns:1fr;justify-items:center}.mm{gap:10px}.slot,.tile{width:48px;height:56px;font-size:1.7rem}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<!-- ============ GİRİŞ ============ -->
+<section class="screen active" id="intro">
+  <div class="topbar">
+    <div class="brand"><div class="flag"><i></i></div><div><h1>Millî Mücadele</h1><small>4. Sınıf Sosyal Bilgiler</small></div></div>
+    <div><button class="tbtn" onclick="toggleFS()">⛶ Tam Ekran</button> <button class="tbtn" id="sndBtn" onclick="toggleSound()">🔊 Ses Açık</button></div>
+  </div>
+  <div class="story">
+    <h2>🔐 Kurtuluş Şifresi</h2>
+    <div class="scroll">
+      Yıl 1923. Lozan’a götürülecek <b>gizli bir belge</b> eski bir sandığa kilitlendi!<br>
+      Sandığın <b>5 kilidi</b> var. Her kilit açıldığında <b>2 harf</b> kazanacaksınız.<br>
+      Harfleri doğru sıraya dizin, <b>şifreyi</b> bulun ve sandığı açın!
+    </div>
+    <div class="chest" style="margin:0 auto 22px"><div class="lid"></div><div class="base"></div><div class="band"></div><div class="lock">🔒</div></div>
+    <button class="bigbtn" onclick="startGame()">Göreve Başla ▶</button>
+    <p class="hint mt">Kilitleri istediğiniz sırayla açabilirsiniz. Takıldığınızda 💡 İpucu düğmesini kullanın.</p>
+  </div>
+  <footer>Konular: Samsun’dan Ankara’ya, TBMM, cepheler, Sakarya, Büyük Taarruz, Lozan, Cumhuriyet, Millî Mücadele kahramanları</footer>
+</section>
+
+<!-- ============ OYUN ============ -->
+<section class="screen" id="game">
+  <div class="topbar">
+    <div class="brand"><div class="flag"><i></i></div><div><h1>Kurtuluş Şifresi</h1><small>Sandığın kilitlerini aç, şifreyi bul</small></div></div>
+    <div class="stats"><div class="stat">🔓 <span id="sOpen">0/5</span></div><div class="stat">💡 <span id="sHint">0</span></div><div class="stat">⏱ <span id="sTime">0:00</span></div></div>
+    <div><button class="tbtn" onclick="toggleFS()">⛶</button> <button class="tbtn" onclick="location.reload()">🏠 Baştan</button></div>
+  </div>
+  <div class="chestbar">
+    <div class="chest" id="chest"><div class="lid"></div><div class="base"></div><div class="band"></div><div class="lock">🔒</div></div>
+    <div class="locks" id="locks"></div>
+  </div>
+  <div class="panel" id="puzzle"></div>
+</section>
+
+<!-- ============ BİTİŞ ============ -->
+<section class="screen" id="end">
+  <div class="center" style="max-width:900px;margin:20px auto">
+    <div class="chest open" style="margin:10px auto"><div class="lid"></div><div class="base"></div><div class="band"></div><div class="lock">🔒</div></div>
+    <div class="doc">
+      <h2>🎉 Sandık Açıldı!</h2>
+      <p style="font-size:1.3rem;font-weight:700;margin:6px 0">Gizli belgede şu yazıyor:</p>
+      <div class="big">CUMHURİYET</div>
+      <p style="font-size:1.3rem;font-weight:700;margin-top:10px">29 Ekim 1923’te Cumhuriyet ilan edildi.<br>Lozan’da bağımsızlığımız bütün dünyaya kabul ettirildi!</p>
+      <div class="stars" id="stars"></div>
+      <p style="font-size:1.25rem;font-weight:800;color:var(--navy)" id="endInfo"></p>
+    </div>
+    <button class="bigbtn" onclick="location.reload()">🔄 Tekrar Oyna</button>
+  </div>
+</section>
+
+<script>
+/* ================= ORTAK ================= */
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let sound=true, actx=null;
+function tone(fs,dur=.14,type="triangle",vol=.18){if(!sound)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();let t=actx.currentTime;fs.forEach(f=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+dur);t+=dur*.9;});}catch(e){}}
+const sOK=()=>tone([523,659,784]), sNo=()=>tone([300,220],.2,"sawtooth",.09), sClick=()=>tone([620],.05,"square",.05), sUnlock=()=>tone([392,523,659,784,1047],.12), sWin=()=>tone([523,659,784,1047,784,1047,1319],.17);
+function toggleFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}
+function toggleSound(){sound=!sound;$("sndBtn").textContent=sound?"🔊 Ses Açık":"🔇 Ses Kapalı";}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0);}
+function shakeEl(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+
+/* ================= KİLİTLER ================= */
+const LOCKS=[
+ {id:"num",  ic:"🔢", nm:"Sayı Kilidi",     lt:["C","U"]},
+ {id:"hero", ic:"🎖️", nm:"Kahraman Kilidi", lt:["M","H"]},
+ {id:"ana",  ic:"🔤", nm:"Harf Kilidi",     lt:["U","R"]},
+ {id:"road", ic:"🗺️", nm:"Yol Kilidi",      lt:["İ","Y"]},
+ {id:"tf",   ic:"⚖️", nm:"Doğru-Yanlış Kilidi", lt:["E","T"]}
+];
+const WORD=["C","U","M","H","U","R","İ","Y","E","T"];
+let opened=new Set(), hints=0, sec=0, tInt=null, cur=null;
+
+function startGame(){
+  show("game"); renderLocks(); openPuzzle("num");
+  tInt=setInterval(()=>{sec++;$("sTime").textContent=fmt(sec);},1000);
+}
+function renderLocks(){
+  $("locks").innerHTML=LOCKS.map(l=>{
+    const o=opened.has(l.id);
+    return `<button class="lockbtn${o?" open":""}${cur===l.id?" cur":""}" onclick="openPuzzle('${l.id}')"><div class="ic">${o?"🔓":l.ic}</div><div class="nm">${l.nm}</div><div class="lt">${o?l.lt.join(" "):"? ?"}</div></button>`;
+  }).join("");
+  $("sOpen").textContent=`${opened.size}/5`;
+  $("sHint").textContent=hints;
+}
+function openPuzzle(id){
+  cur=id; renderLocks();
+  if(opened.has(id)){
+    const l=LOCKS.find(x=>x.id===id);
+    $("puzzle").innerHTML=`<div class="center"><h3 style="font-size:1.8rem;color:var(--green)">🔓 ${l.nm} açık!</h3><p class="hint" style="font-size:1.3rem">Kazandığınız harfler: <b style="font-size:1.6rem;color:var(--navy)">${l.lt.join(" ")}</b></p>${finalBtn()}</div>`;
+    return;
+  }
+  ({num:pNum,hero:pHero,ana:pAna,road:pRoad,tf:pTF})[id]();
+}
+function head(title,riddle,hintTxt){
+  return `<div class="ptitle"><h3>${title}</h3><button class="tbtn" id="hintBtn">💡 İpucu</button></div><div class="riddle">${riddle}</div><div class="fb" id="hintBox"></div>`;
+}
+function bindHint(txt){
+  $("hintBtn").onclick=()=>{ if($("hintBox").dataset.used!=="1"){hints++;renderLocks();$("hintBox").dataset.used="1";} $("hintBox").className="fb info"; $("hintBox").innerHTML="💡 "+txt; tone([700,900],.08); };
+}
+function unlock(id){
+  opened.add(id); sUnlock();
+  const l=LOCKS.find(x=>x.id===id);
+  renderLocks();
+  $("puzzle").innerHTML=`<div class="center"><div style="font-size:4rem">🔓</div><h3 style="font-size:2rem;color:var(--green)">${l.nm} açıldı!</h3>
+    <p style="font-size:1.4rem;font-weight:700">Kazandığınız harfler:</p>
+    <div class="slots">${l.lt.map(x=>`<div class="slot ok">${x}</div>`).join("")}</div>${nextBtn()}</div>`;
+}
+function nextBtn(){
+  const rest=LOCKS.filter(l=>!opened.has(l.id));
+  if(!rest.length) return finalBtn();
+  return `<button class="bigbtn navy" onclick="openPuzzle('${rest[0].id}')">Sıradaki Kilit: ${rest[0].nm} ▶</button>`;
+}
+function finalBtn(){
+  return opened.size===5 ? `<button class="bigbtn gold mt" onclick="pFinal()">🗝️ Şifreyi Çöz</button>` : "";
+}
+
+/* ---------- 1) Sayı Kilidi ---------- */
+function pNum(){
+  const d=[0,0,0,0];
+  $("puzzle").innerHTML=head("🔢 Sayı Kilidi",
+   "Şifre 4 rakamdan oluşuyor.<br>➊➋ İlk iki rakam: <b>Sakarya Meydan Muharebesi kaç gün sürdü?</b><br>➌➍ Son iki rakam: <b>TBMM Nisan ayının kaçında açıldı?</b>")+
+   `<div class="wheels" id="wheels"></div><div class="center"><button class="bigbtn" id="tryNum">Kilidi Dene 🔑</button></div><div class="fb" id="fb"></div>`;
+  bindHint("Sakarya: 22 gün 22 gece sürdü. TBMM: 23 Nisan 1920’de açıldı. Birleştirince…");
+  const draw=()=>{$("wheels").innerHTML=d.map((v,i)=>`${i===2?'<div class="wsep">·</div>':""}<div class="wheel"><button data-i="${i}" data-s="1">▲</button><div class="dg">${v}</div><button data-i="${i}" data-s="-1">▼</button></div>`).join("");
+    $("wheels").querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;d[i]=(d[i]+(+b.dataset.s)+10)%10;sClick();draw();});};
+  draw();
+  $("tryNum").onclick=()=>{
+    if(d.join("")==="2223") unlock("num");
+    else{ sNo(); shakeEl($("wheels")); const a=d.slice(0,2).join(""), b=d.slice(2).join("");
+      let m="❌ Kilit açılmadı. "; m+= a==="22"?"İlk iki rakam doğru! ":(b==="23"?"Son iki rakam doğru! ":""); $("fb").className="fb no"; $("fb").textContent=m+"Tekrar dene."; }
+  };
+}
+
+/* ---------- 2) Kahraman Kilidi ---------- */
+function pHero(){
+  const P=[["🗞️","Hasan Tahsin","İzmir’de düşmana ilk kurşunu sıktı."],["🥛","Sütçü İmam","Maraş’ta Fransızlara ilk kurşunu sıktı."],["🎖️","Kara Fatma","Maaşını Kızılay’a bağışladı."],["✒️","Mehmet Âkif Ersoy","İstiklal Marşı’nı yazdı."]];
+  let pl=null, pr=null, done=0;
+  const L=shuffle(P.map((p,k)=>({k,t:p[1],e:p[0]}))), R=shuffle(P.map((p,k)=>({k,t:p[2]})));
+  $("puzzle").innerHTML=head("🎖️ Kahraman Kilidi","Kilidin 4 anahtarı var. Her kahramanı yaptığı işle eşleştirin.")+
+   `<div class="mm"><div class="col">${L.map(o=>`<button class="mc" data-s="L" data-k="${o.k}"><span class="e">${o.e}</span>${esc(o.t)}</button>`).join("")}</div>
+    <div class="col">${R.map(o=>`<button class="mc" data-s="R" data-k="${o.k}">${esc(o.t)}</button>`).join("")}</div></div><div class="fb" id="fb"></div>`;
+  bindHint("Hasan Tahsin bir gazeteciydi, Mehmet Âkif bir şair. Sütçü İmam Maraşlıydı.");
+  $("puzzle").querySelectorAll(".mc").forEach(b=>b.onclick=()=>{
+    if(b.classList.contains("ok"))return;
+    $("puzzle").querySelectorAll(`.mc[data-s="${b.dataset.s}"]`).forEach(x=>x.classList.remove("pick"));
+    b.classList.add("pick"); sClick();
+    if(b.dataset.s==="L")pl=b; else pr=b;
+    if(pl&&pr){
+      if(pl.dataset.k===pr.dataset.k){[pl,pr].forEach(x=>{x.classList.remove("pick");x.classList.add("ok");});done++;sOK();$("fb").className="fb ok";$("fb").textContent=`✅ Anahtar ${done}/4 yerine oturdu!`; if(done===4)setTimeout(()=>unlock("hero"),700);}
+      else{sNo();[pl,pr].forEach(x=>{x.classList.remove("pick");shakeEl(x);});$("fb").className="fb no";$("fb").textContent="❌ Bu anahtar uymadı. Tekrar dene!";}
+      pl=pr=null;
+    }
+  });
+}
+
+/* ---------- 3) Harf Kilidi ---------- */
+const ANAS=[{w:"SAKARYA",c:"22 gün 22 gece süren meydan muharebesi"},{w:"LOZAN",c:"Bağımsızlığımızın dünyaya kabul ettirildiği barış antlaşması"},{w:"KOCATEPE",c:"Büyük Taarruz emrinin verildiği yer"}];
+function pAna(){
+  let wi=0;
+  $("puzzle").innerHTML=head("🔤 Harf Kilidi","Harfler karışmış! Harflere doğru sırayla dokunarak 3 kelimeyi bulun.")+`<div class="dots" id="adots"></div><div class="ana" id="ana"></div><div class="fb" id="fb"></div>`;
+  bindHint("Kelimeler: 1) Bir savaş: SA…  2) İsviçre’de bir şehir: LO…  3) Afyonkarahisar’da bir tepe: KO…");
+  const load=()=>{
+    const {w,c}=ANAS[wi]; const L=[...w]; let mix; do{mix=shuffle(L.map((ch,i)=>({ch,i})));}while(mix.map(x=>x.ch).join("")===w);
+    let picked=[];
+    $("adots").innerHTML=ANAS.map((_,i)=>`<i class="${i<wi?"on":""}"></i>`).join("");
+    const draw=()=>{
+      $("ana").innerHTML=`<p class="center" style="font-size:1.35rem;font-weight:700;color:#6b5f52">İpucu: ${esc(c)}</p>
+        <div class="slots">${L.map((_,i)=>`<div class="slot${picked[i]?" f":""}">${picked[i]?picked[i].ch:""}</div>`).join("")}</div>
+        <div class="tiles">${mix.map((t,i)=>`<button class="tile${picked.includes(t)?" used":""}" data-i="${i}">${t.ch}</button>`).join("")}</div>
+        <div class="center mt"><button class="tbtn" id="undo">↩ Geri Al</button> <button class="tbtn" id="clr">🧹 Temizle</button></div>`;
+      $("ana").querySelectorAll(".tile").forEach(b=>b.onclick=()=>{picked.push(mix[+b.dataset.i]);sClick();draw();check();});
+      $("undo").onclick=()=>{picked.pop();draw();}; $("clr").onclick=()=>{picked=[];draw();};
+    };
+    const check=()=>{
+      if(picked.length<L.length)return;
+      if(picked.map(x=>x.ch).join("")===w){
+        sOK(); $("ana").querySelectorAll(".slot").forEach(s=>s.classList.add("ok"));
+        $("fb").className="fb ok"; $("fb").textContent=`✅ ${w}! Harika.`;
+        wi++; setTimeout(()=>{ if(wi>=ANAS.length) unlock("ana"); else {$("fb").className="fb";load();} },900);
+      } else { sNo(); shakeEl($("ana")); $("fb").className="fb no"; $("fb").textContent="❌ Olmadı. Geri alıp tekrar dene!"; }
+    };
+    draw();
+  };
+  load();
+}
+
+/* ---------- 4) Yol Kilidi ---------- */
+function pRoad(){
+  const R=["Samsun","Havza","Amasya","Erzurum","Sivas","Ankara"];
+  let step=0;
+  $("puzzle").innerHTML=head("🗺️ Yol Kilidi","Mustafa Kemal 19 Mayıs 1919’da Samsun’a çıktı ve Ankara’ya kadar yol aldı. Şehirlere <b>geçtiği sırayla</b> dokunun.")+
+    `<div class="route" id="route"><span class="hint">Yol burada oluşacak…</span></div><div class="cities" id="cities">${shuffle(R).map(c=>`<button class="city" data-c="${c}">${c}</button>`).join("")}</div><div class="fb" id="fb"></div>`;
+  bindHint("Samsun → Havza → Amasya (genelge) → Erzurum (kongre) → Sivas (kongre) → Ankara");
+  const drawRoute=()=>{$("route").innerHTML=step?R.slice(0,step).map(c=>`<span class="rstep">${c}</span>`).join('<span class="rarrow">➜</span>'):'<span class="hint">Yol burada oluşacak…</span>';};
+  $("cities").querySelectorAll(".city").forEach(b=>b.onclick=()=>{
+    if(b.dataset.c===R[step]){ step++; b.classList.add("used"); sOK(); drawRoute(); $("fb").className="fb"; if(step===R.length) setTimeout(()=>unlock("road"),700); }
+    else{ sNo(); shakeEl(b); $("fb").className="fb no"; $("fb").textContent=`❌ ${b.dataset.c} sıradaki durak değil. ${step?R[step-1]+"’dan sonra nereye gitti?":"Yolculuk nereden başladı?"}`; }
+  });
+}
+
+/* ---------- 5) Doğru-Yanlış Kilidi ---------- */
+function pTF(){
+  const S=shuffle([
+    {t:"TBMM İstanbul’da açıldı.",a:"Y"},
+    {t:"Doğu Cephesi’nde Ermenilere karşı savaşıldı.",a:"D"},
+    {t:"Sevr Antlaşması hiçbir zaman uygulanamadı.",a:"D"},
+    {t:"Düzenli ordumuzun ilk zaferi Sakarya Meydan Muharebesi’dir.",a:"Y"},
+    {t:"Antep’e kahramanlığı nedeniyle “Gazi” unvanı verildi.",a:"D"}
+  ]);
+  const v=S.map(()=>null);
+  $("puzzle").innerHTML=head("⚖️ Doğru-Yanlış Kilidi","Kilidin 5 anahtarı var. Her cümleyi <b>Doğru</b> ya da <b>Yanlış</b> olarak ayarlayın, sonra kilidi deneyin. Kilit size kaç anahtarın doğru olduğunu söyleyecek!")+
+    `<div class="tf" id="tf"></div><div class="center mt"><button class="bigbtn" id="tryTF">Kilidi Dene 🔑</button></div><div class="fb" id="fb"></div>`;
+  bindHint("İki cümle yanlış. TBMM Ankara’da açıldı; düzenli ordunun ilk zaferi I. İnönü’dür.");
+  const draw=()=>{$("tf").innerHTML=S.map((s,i)=>`<div class="tfrow"><p>${i+1}. ${esc(s.t)}</p><div class="sw"><button data-i="${i}" data-v="D" class="${v[i]==="D"?"onD":""}">Doğru</button><button data-i="${i}" data-v="Y" class="${v[i]==="Y"?"onY":""}">Yanlış</button></div></div>`).join("");
+    $("tf").querySelectorAll(".sw button").forEach(b=>b.onclick=()=>{v[+b.dataset.i]=b.dataset.v;sClick();draw();});};
+  draw();
+  $("tryTF").onclick=()=>{
+    if(v.includes(null)){ $("fb").className="fb info"; $("fb").textContent="Önce bütün cümleleri ayarlayın."; return; }
+    const n=S.filter((s,i)=>s.a===v[i]).length;
+    if(n===5) unlock("tf");
+    else { sNo(); shakeEl($("tf")); $("fb").className="fb no"; $("fb").textContent=`🔒 Kilit: “${n} anahtar doğru, ${5-n} anahtar yanlış.” Hangilerini değiştirmelisiniz?`; }
+  };
+}
+
+/* ---------- FİNAL ---------- */
+function pFinal(){
+  cur="final"; renderLocks();
+  const mix=(()=>{let m;do{m=shuffle(WORD.map((ch,i)=>({ch,i})));}while(m.map(x=>x.ch).join("")===WORD.join(""));return m;})();
+  let picked=[];
+  $("puzzle").innerHTML=`<div class="ptitle"><h3>🗝️ Son Adım: Şifreyi Çöz</h3><button class="tbtn" id="hintBtn">💡 İpucu</button></div>
+    <div class="riddle">Kazandığınız 10 harfi doğru sıraya dizin. İpucu: <b>29 Ekim 1923’te ilan edilen yönetim şekli.</b></div><div class="fb" id="hintBox"></div>
+    <div id="fin"></div><div class="fb" id="fb"></div>`;
+  bindHint("Kelime C harfiyle başlıyor, T harfiyle bitiyor: C _ _ _ _ _ _ _ _ T");
+  const draw=()=>{
+    $("fin").innerHTML=`<div class="slots">${WORD.map((_,i)=>`<div class="slot${picked[i]?" f":""}">${picked[i]?picked[i].ch:""}</div>`).join("")}</div>
+      <div class="bag">${mix.map((t,i)=>`<button class="tile${picked.includes(t)?" used":""}" data-i="${i}">${t.ch}</button>`).join("")}</div>
+      <div class="center"><button class="tbtn" id="undo">↩ Geri Al</button> <button class="tbtn" id="clr">🧹 Temizle</button></div>`;
+    $("fin").querySelectorAll(".tile").forEach(b=>b.onclick=()=>{picked.push(mix[+b.dataset.i]);sClick();draw();check();});
+    $("undo").onclick=()=>{picked.pop();draw();}; $("clr").onclick=()=>{picked=[];draw();};
+  };
+  const check=()=>{
+    if(picked.length<WORD.length)return;
+    if(picked.map(x=>x.ch).join("")===WORD.join("")){
+      clearInterval(tInt); $("fin").querySelectorAll(".slot").forEach(s=>s.classList.add("ok"));
+      $("chest").classList.add("open"); sWin();
+      setTimeout(win,1600);
+    } else { sNo(); shakeEl($("fin")); $("fb").className="fb no"; $("fb").textContent="❌ Sandık açılmadı. Harflerin sırasını kontrol edin!"; }
+  };
+  draw();
+}
+function win(){
+  const stars = hints<=1&&sec<=900 ? 3 : hints<=3 ? 2 : 1;
+  $("stars").textContent="⭐".repeat(stars)+"☆".repeat(3-stars);
+  $("endInfo").textContent=`Süre: ${fmt(sec)} · Kullanılan ipucu: ${hints}`;
+  show("end"); confetti();
+}
+function confetti(){
+  const c=$("confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const P=Array.from({length:180},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height,s:6+Math.random()*8,v:2+Math.random()*4,r:Math.random()*6,col:["#c1121f","#ffffff","#f2b632","#1d4ed8"][Math.floor(Math.random()*4)]}));
+  let f=0;(function loop(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.x+=Math.sin((f+p.r*20)/20);p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();});if(++f<260)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height);})();
+}
+</script>
+</body>
+</html>
